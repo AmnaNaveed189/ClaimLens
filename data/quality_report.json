@@ -1,18 +1,13 @@
 {
-  "selected_urls": 136,
-  "valid_extracted_records": 135,
-  "missing_or_insufficient_records": 1,
+  "selected_urls": 131,
+  "valid_extracted_records": 131,
+  "missing_or_insufficient_records": 0,
   "duplicate_article_ids_in_raw_file": 0,
   "by_source": {
-    "dawn_fact_check": {
-      "selected": 5,
-      "extracted": 5,
-      "missing": 0
-    },
     "iverify_pakistan": {
       "selected": 30,
-      "extracted": 29,
-      "missing": 1
+      "extracted": 30,
+      "missing": 0
     },
     "soch_fact_check": {
       "selected": 101,
@@ -20,8 +15,60 @@
       "missing": 0
     }
   },
-  "missing_article_ids": [
-    "iverify_0011"
+  "missing_article_ids": [],
+  "empty_text_records": [],
+  "language_distribution": {
+    "en": 119,
+    "ur": 12
+  },
+  "empty_verdict_count": 131,
+  "empty_verdict_ids": [
+    "soch_0002",
+    "soch_0003",
+    "soch_0004",
+    "soch_0005",
+    "soch_0006",
+    "soch_0007",
+    "soch_0008",
+    "soch_0009",
+    "soch_0010",
+    "soch_0011",
+    "soch_0012",
+    "soch_0013",
+    "soch_0014",
+    "soch_0015",
+    "soch_0016",
+    "soch_0017",
+    "soch_0018",
+    "soch_0019",
+    "soch_0020",
+    "soch_0021"
   ],
-  "empty_text_records": []
+  "empty_date_count": 83,
+  "empty_date_ids": [
+    "soch_0002",
+    "soch_0003",
+    "soch_0004",
+    "soch_0005",
+    "soch_0006",
+    "soch_0007",
+    "soch_0008",
+    "soch_0009",
+    "soch_0010",
+    "soch_0011",
+    "soch_0012",
+    "soch_0013",
+    "soch_0014",
+    "soch_0015",
+    "soch_0016",
+    "soch_0017",
+    "soch_0018",
+    "soch_0019",
+    "soch_0020",
+    "soch_0021"
+  ],
+  "oldest_date_count": 0,
+  "oldest_date_ids": [],
+  "empty_title_count": 0,
+  "empty_title_ids": []
 }

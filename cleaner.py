@@ -8,7 +8,7 @@ from pathlib import Path
 from collections import Counter
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-CHAR_MAP = str.maketrans({"ي":"ی", "ى":"ی", "ك":"ک", "\u200c":" ", "\u200d":"", "\ufeff":""})
+CHAR_MAP = str.maketrans({"ي":"ی", "ى":"ی", "ك":"ک", "\u200b":"", "\u200c":" ", "\u200d":"", "\ufeff":""})
 PUNCT_MAP = str.maketrans({"۔":".", "،":",", "؛":";", "؟":"?", "“":'"', "”":'"', "‘":"'", "’":"'", "—":" - ", "–":" - ", "…":"..."})
 
 # Remove only standalone boilerplate lines. Do not use broad patterns that can
@@ -54,7 +54,8 @@ def normalize_text(text, language="en"):
             continue
         line = URL_EMAIL.sub(" ", line)
         line = re.sub(r"\s+", " ", line).strip(" \t|")
-        if len(line) >= 12:
+        # Lower threshold from 12 to 3 to preserve short titles like "Claim"
+        if len(line) >= 3:
             cleaned.append(line)
 
     # Deduplicate exact repeated lines, preserving article order.
@@ -70,30 +71,66 @@ def detect_language(record):
     text = record.get("text") or record.get("text_raw") or ""
     urdu_chars = len(re.findall(r"[\u0600-\u06FF]", text))
     latin_chars = len(re.findall(r"[A-Za-z]", text))
-    if urdu_chars and (declared == "ur" or urdu_chars >= max(10, latin_chars * 0.08)):
+    total_letters = urdu_chars + latin_chars
+    
+    # Strict language detection:
+    # - Urdu must be >50% of all letters to be considered Urdu
+    # - This excludes English articles with short Urdu quotes
+    # - If no significant text, default to declared or English
+    if total_letters > 0 and urdu_chars > latin_chars:
         return "ur"
-    return "en" if declared not in ("ur", "urd") else "ur"
+    # If declared Urdu but text is mostly English, return English
+    if declared in ("ur", "urd") and latin_chars > 0 and urdu_chars <= latin_chars:
+        return "en"
+    # Default to declared language, but fallback to English
+    if declared in ("ur", "urd"):
+        return "ur"
+    return "en"
 
 def clean_article(record):
     raw = record.get("text_raw") or record.get("text") or ""
     language = detect_language(record)
     cleaned = normalize_text(raw, language)
     raw_words, clean_words = len(raw.split()), len(cleaned.split())
+    
+    # Handle titles that are just "Claim" or "CLAIM" (common in iVerify articles)
+    # Extract the first meaningful line from text as the real title
+    title = record.get("title", "").strip()
+    if title.lower() in ("claim", "claim:"):
+        # Get first line from cleaned text
+        lines = cleaned.split("\n\n")
+        if lines and len(lines[0]) >= 10:
+            title = lines[0]
+        else:
+            # Fallback to first line from raw text
+            raw_lines = [l.strip() for l in raw.split("\n") if l.strip()]
+            if raw_lines and len(raw_lines[0]) >= 10:
+                title = raw_lines[0]
+    else:
+        title = normalize_text(title, language).replace("\n\n", " ")
+    
+    # Clean date field: remove "Oldest" and "Published" prefixes
+    date = (record.get("date") or "").strip()
+    if date.lower() == "oldest":
+        date = ""
+    elif date.lower().startswith("published"):
+        date = date[9:].strip()  # Remove "Published" prefix
+    
     return {
         "article_id": record.get("article_id", ""),
-        "title": normalize_text(record.get("title", ""), language).replace("\n\n", " "),
+        "title": title,
         "language": language,
         "topic": (record.get("topic") or "").strip().lower(),
         "source": (record.get("source") or "").strip(),
         "url": (record.get("url") or "").strip(),
-        "date": (record.get("date") or "").strip(),
+        "date": date,
         "claim_idea": normalize_text(record.get("claim_idea", ""), language).replace("\n\n", " "),
         "notes": normalize_text(record.get("notes", ""), language).replace("\n\n", " "),
         "verdict": normalize_text(record.get("verdict", ""), language).replace("\n\n", " "),
         "text_raw": raw,
         "text_cleaned": cleaned,
         "quality": {
-            "has_title": bool(record.get("title")),
+            "has_title": bool(title),
             "has_text": bool(cleaned),
             "raw_char_count": len(raw),
             "clean_char_count": len(cleaned),
