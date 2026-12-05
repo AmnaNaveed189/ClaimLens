@@ -1,0 +1,6 @@
+{"id": "q_shifa_en", "lang": "en", "query": "Imran Khan was secretly shifted to Shifa Hospital Islamabad", "relevant_ids": ["soch_0002"], "origin": "verbatim claim_idea of soch_0002"}
+{"id": "q_shifa_roman", "lang": "roman_ur", "query": "Imran Khan ko chupke se Shifa hospital Islamabad le jaya gaya", "relevant_ids": ["soch_0002"], "origin": "Roman Urdu paraphrase of soch_0002 claim_idea; not a new article"}
+{"id": "q_shifa_ur", "lang": "ur", "query": "عمران خان کو خفیہ طور پر اسلام آباد کے شفا ہسپتال منتقل کیا گیا", "relevant_ids": ["soch_0002"], "origin": "Urdu paraphrase of soch_0002 claim_idea; not a new article"}
+{"id": "q_hpv_en", "lang": "en", "query": "Schoolgirls fainted due to HPV vaccination campaign in Pakistan", "relevant_ids": ["soch_0007", "iverify_0001"], "origin": "claim_idea of soch_0007; iverify_0001 covers the same circulating video"}
+{"id": "q_hpv_roman", "lang": "roman_ur", "query": "Pakistan mein HPV vaccine ki wajah se school larkiyan behosh ho gain", "relevant_ids": ["soch_0007", "iverify_0001"], "origin": "Roman Urdu paraphrase of soch_0007 / iverify_0001 claim_idea"}
+{"id": "q_hpv_ur", "lang": "ur", "query": "پاکستان میں ایچ پی وی ویکسینیشن مہم کی وجہ سے اسکول کی لڑکیاں بےہوش ہوگئیں", "relevant_ids": ["soch_0007", "iverify_0001"], "origin": "Urdu paraphrase of soch_0007 claim_idea"}
